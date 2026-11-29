@@ -86,7 +86,17 @@
     }
   }
 
+  /* The loading overlay in map.html covers the shell until the basemap and
+     markers paint. It is hidden exactly once -- when the map's load event
+     has added the layers, or when a failure path takes over the panel --
+     and it is absent on pages that reuse this script without the overlay. */
+  function hideLoading() {
+    var o = document.getElementById("map-loading");
+    if (o && o.parentNode) o.parentNode.removeChild(o);
+  }
+
   function fail(msg) {
+    hideLoading();
     var n = document.getElementById("map-note");
     if (n) n.innerHTML = '<div class="error-note">' + msg + "</div>";
   }
@@ -236,6 +246,9 @@
           setTimeout(function () {
             try { fit(); } catch (e) { mapWarn("the map framing", e); }
           }, 300);
+          // First paint has happened and the markers are on it: the loading
+          // overlay has done its job.
+          hideLoading();
         });
 
         /* Show a failure in the panel rather than only in the console. A map that
