@@ -880,6 +880,12 @@ ENDPOINTS = [
 # record"; nothing here can support that, so it is gone.
 SURVEY = [
     {"year": "2012", "reports": 1982, "note": "The record for the survey's history."},
+    {"year": "2013", "reports": 1180},
+    {"year": "2014", "reports": 1021},
+    {"year": "2015", "reports": 1268},
+    {"year": "2016", "reports": 1131},
+    {"year": "2017", "reports": 1101},
+    {"year": "2018", "reports": 937},
     {"year": "2019", "reports": 849},
     {"year": "2020", "reports": 1243},
     {"year": "2021", "reports": 722},
