@@ -13,7 +13,7 @@ activity — "unidentified" is the finding, not a conclusion.
 
 ## What you can do with this
 
-- **Browse the case files** — 18 documented incidents from 1947 to 2023, each
+- **Browse the case files** — 20 documented incidents from 1951 to 2023, each
   with sourcing grade, primary documents or mainstream reporting, and a map pin.
 - **Search the LAC index** — 1,510 distinct records from Library and Archives
   Canada, queryable by keyword, with province and date filters.
