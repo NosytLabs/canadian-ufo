@@ -610,6 +610,19 @@ select.chip option { background: var(--bg-1); color: var(--text); }
    zero-height until something goes wrong, so it costs nothing normally. */
 .map-warn:empty { display: none; }
 .map-warn .error-note { margin: 0 0 12px; }
+/* Loading state for the map widget. The basemap style and tiles come from
+   OpenFreeMap and can take seconds to first paint; until map.js hides this,
+   the shell would otherwise sit as an empty dark canvas that reads as
+   broken. It covers the whole shell (the case list is JS-built too, so it
+   is loading on the same clock), centres the same .spinner text the rest
+   of the site uses, and never intercepts clicks. Without JS the map never
+   loads, so -- like .spinner -- it hides rather than lie about progress. */
+.map-loading {
+  position: absolute; inset: 0; z-index: 10; display: grid; place-items: center;
+  background: #060a12; pointer-events: none;
+}
+.map-loading .spinner { padding: 0; }
+html:not(.js) .map-loading { display: none; }
 .map-side { display: flex; }
 .map-side > * { width: 100%; }
 
