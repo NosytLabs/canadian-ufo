@@ -1,0 +1,26 @@
+name: docs/site drift guard
+
+# docs/ is generated from site/ by 09-scripts/publish.sh and committed.
+# If the two trees ever differ, the Pages site (served from docs/) no
+# longer matches the authored site -- fail loudly instead of silently.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail if docs/ and site/ differ
+        run: |
+          if ! diff -r site docs > drift.txt; then
+            echo "docs/ and site/ are out of sync."
+            echo "Run 09-scripts/publish.sh and commit the result."
+            cat drift.txt
+            exit 1
+          fi
+          echo "docs/ and site/ are byte-identical."
