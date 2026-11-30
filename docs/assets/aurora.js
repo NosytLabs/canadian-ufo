@@ -640,6 +640,22 @@
         return '<div class="stat"><b>' + s[0] + "</b><span>" + s[1] + "</span></div>";
       }).join("");
 
+      // The cards and stats above only ever quote the latest three years
+      // and the record, so the middle of the run -- 2013 to 2018 included --
+      // appeared nowhere on the site. The whole series, from the same
+      // fetch, newest first: every year data/survey.json carries.
+      var series = $("#survey-series");
+      if (series) {
+        series.innerHTML = '<div class="table-wrap"><table>' +
+          '<caption class="sr-only">Canadian UFO Survey reports by year</caption>' +
+          '<thead><tr><th scope="col">Year</th><th scope="col">Reports</th>' +
+          '<th scope="col">Note</th></tr></thead><tbody>' +
+          years.slice().reverse().map(function (y) {
+            return "<tr><td>" + esc(y.year) + "</td><td>" + fmt(y.reports) + "</td><td>" +
+              (y.note ? esc(y.note) : '<span class="none">\u2014</span>') + "</td></tr>";
+          }).join("") + "</tbody></table></div>";
+      }
+
       // the series itself, for anyone who wants the numbers rather than the story
       if (meta.series_url) {
         var foot = document.createElement("p");
