@@ -340,6 +340,9 @@ body {
    assert_clean_markup in generate_pages.py, which now fails the build on that
    shape. */
 .survey-stats { margin-top: 16px; }
+/* The whole-series table under the readout. The cards and stats quote the
+   latest edition; this is every year data/survey.json carries. */
+.survey-series { margin-top: 16px; }
 .stat {
   padding: 16px 18px; border-radius: var(--r-sm);
   background: rgba(95, 212, 232, 0.04); border: 1px solid rgba(95, 212, 232, 0.14);
