@@ -34,7 +34,7 @@ the live open-data endpoints that serve the record today.
 - /archive.html : 1,510 archival descriptions, searchable and sortable
 - /case.html : all case files, graded by sourcing quality
 - /map.html : twenty case locations on an interactive Canada map
-- /media.html : verified Canadian documentary and news video
+- /media.html : verified Canadian documentary and news video, and the documents and images of record
 - /data.html : open-government endpoints, live CKAN queries, how to request records
 - /case-<slug>.html : one stable, citable page per case (Shag Harbour, Falcon Lake, Gander 1951,
   Gander 1974, Stephenville, the Night of the UFOs, Saint John, Fredericton, Moncton, Clarenville,
@@ -47,7 +47,7 @@ the live open-data endpoints that serve the record today.
 - /data/lac.json : 1,510 archival descriptions with source URLs
 - /data/cases.json : 20 case files with coordinates and source links
 - /data/timeline.json : the record year by year, 1947 to now
-- /data/media.json : video items, each with the case it documents
+- /data/media.json : media items - video, documents and images - each with the case it documents
 - /data/podcasts.json : LAC Discover podcast episodes. [{id, title, len, size, published, org,
   case, note, url}]. media.html renders both sections from these two files.
 - /data/endpoints.json : the verified government endpoint list, as data rather than prose

@@ -305,7 +305,9 @@
         "url": "https://archive.org/details/CanadaUFO"
       }
     ],
-    "media": []
+    "media": [
+      "doc-clarenville-lac-4708"
+    ]
   },
   {
     "slug": "kensington-pei-2014",
@@ -372,7 +374,9 @@
         "url": "https://www.science.gc.ca/site/science/sites/default/files/documents/sky-canada-report.pdf"
       }
     ],
-    "media": []
+    "media": [
+      "img-yukon-uap23"
+    ]
   },
   {
     "slug": "falcon-lake-wave-1967",
@@ -401,7 +405,9 @@
         "url": "https://www.canada.ca/en/library-archives/collection/engage-learn/podcasts/discover/episode-054.html"
       }
     ],
-    "media": []
+    "media": [
+      "doc-falcon-lac-37024"
+    ]
   },
   {
     "slug": "baffin-island-2018",
@@ -518,7 +524,9 @@
         "url": "https://archive.org/details/CanadaUFO"
       }
     ],
-    "media": []
+    "media": [
+      "doc-gander-bluebook"
+    ]
   },
   {
     "slug": "shirley-bay-1954",
@@ -547,7 +555,9 @@
         "url": "https://archive.org/details/CanadaUFO"
       }
     ],
-    "media": []
+    "media": [
+      "doc-shirley-bay-magnet"
+    ]
   },
   {
     "slug": "new-brunswick-nuclear-2002",

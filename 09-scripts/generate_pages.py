@@ -200,19 +200,29 @@ def player(m):
         frame = ('<iframe src="%s?rel=0&amp;modestbranding=1" title="%s" loading="lazy"'
                  ' allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
                  % (m["src"], esc(m["title"])))
+        poster = ""
+    elif m["kind"] == "img":
+        frame = '<img src="%s" alt="%s" loading="lazy">' % (esc(m["src"]), esc(m["title"]))
+        poster = ""
+    elif m["kind"] == "doc":
+        frame = ('<span class="pm">Document &middot; click to open</span>'
+                 '<a href="%s" target="_blank" rel="noopener" class="poster-link"'
+                 ' aria-label="Open: %s"></a>' % (esc(m["src"]), esc(m["title"])))
+        poster = " poster"
     else:
         frame = ('<span class="pb" aria-hidden="true"></span>'
                  '<span class="pm">CBC player &middot; click to load</span>'
                  '<a href="%s" target="_blank" rel="noopener" class="poster-link"'
                  ' aria-label="Play: %s"></a>' % (m["src"], esc(m["title"])))
+        poster = " poster"
     return """<article class="card">
           <div class="card-media%s">%s</div>
           <h3>%s</h3>
           <p class="meta" >%s &middot; %s%s</p>
           <p>%s</p>
-        </article>""" % ("" if m["kind"] == "yt" else " poster", frame,
+        </article>""" % (poster, frame,
                          esc(m["title"]), esc(m["publisher"]), esc(m["date"]),
-                         (" &middot; " + esc(m["len"])) if m["len"] != "long form" else "",
+                         (" &middot; " + esc(m["len"])) if m["len"] not in ("", "long form") else "",
                          esc(m["pos"]))
 
 
@@ -262,13 +272,20 @@ def case_page(c, all_cases, media):
     mine = [media[m] for m in (c.get("media") or []) if m in media][:3]
     media_section = ""
     if mine:
+        if any(m["kind"] in ("yt", "cbc") for m in mine):
+            media_heading = "Watch and listen"
+            media_dek = ("Broadcast and documentary coverage of this case. Players load on click, so\n"
+                         "          opening a case file does not open six trackers before you ask for one.")
+        else:
+            media_heading = "Documents and images"
+            media_dek = ("The primary record for this case, from the archive named on each card.\n"
+                         "          Documents and database records open in a new tab.")
         media_section = """  <section>
     <div class="sec-head">
       <div class="sec-num">&#9654;</div>
       <div class="sec-head-col">
-        <h2 class="sec-title">Watch and listen</h2>
-        <p class="sec-dek">Broadcast and documentary coverage of this case. Players load on click, so
-          opening a case file does not open six trackers before you ask for one.</p>
+        <h2 class="sec-title">%s</h2>
+        <p class="sec-dek">%s</p>
       </div>
     </div>
     <div class="grid g-3">
@@ -276,7 +293,7 @@ def case_page(c, all_cases, media):
     </div>
   </section>
 
-""" % ("\n".join("      " + player(m) for m in mine))
+""" % (media_heading, media_dek, "\n".join("      " + player(m) for m in mine))
 
     # Same-region cases first, then by date — gives the reader something
     # geographically useful rather than a fixed slice of the array.
@@ -417,7 +434,7 @@ the live open-data endpoints that serve the record today.
 - /archive.html : 1,510 archival descriptions, searchable and sortable
 - /case.html : all case files, graded by sourcing quality
 - /map.html : twenty case locations on an interactive Canada map
-- /media.html : verified Canadian documentary and news video
+- /media.html : verified Canadian documentary and news video, and the documents and images of record
 - /data.html : open-government endpoints, live CKAN queries, how to request records
 - /case-<slug>.html : one stable, citable page per case (Shag Harbour, Falcon Lake, Gander 1951,
   Gander 1974, Stephenville, the Night of the UFOs, Saint John, Fredericton, Moncton, Clarenville,
@@ -430,7 +447,7 @@ the live open-data endpoints that serve the record today.
 - /data/lac.json : 1,510 archival descriptions with source URLs
 - /data/cases.json : 20 case files with coordinates and source links
 - /data/timeline.json : the record year by year, 1947 to now
-- /data/media.json : video items, each with the case it documents
+- /data/media.json : media items - video, documents and images - each with the case it documents
 - /data/podcasts.json : LAC Discover podcast episodes. [{id, title, len, size, published, org,
   case, note, url}]. media.html renders both sections from these two files.
 - /data/endpoints.json : the verified government endpoint list, as data rather than prose
