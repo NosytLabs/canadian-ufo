@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build site/data/*.json from the local archive (PDFs + LAC index)."""
-import json, os, re, glob, shutil, datetime, subprocess, urllib.parse
+import json, os, re, glob, shutil, datetime, subprocess, sys, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -160,12 +160,42 @@ def thumb_for(pdf_path, ident):
     return "assets/thumbs/%s.png" % ident if os.path.exists(dst) else None
 
 # Black Vault / ATIP Canada FOIA parts
-for pdf in sorted(glob.glob(os.path.join(ROOT, "03-declassified/canufodoc/*.pdf"))):
-    m = re.search(r"CanUFODoc_(\d+)_pages_(\d+)-(\d+)\.pdf", os.path.basename(pdf))
-    if not m:
-        continue
-    idx, p1, p2 = int(m.group(1)), int(m.group(2)), int(m.group(3))
+#
+# The parts table is embedded rather than globbed off the local PDFs. The PDFs
+# are not committed -- publish.sh's whole point is that the archive's 1 GB of
+# PDFs stays out of the repo -- so the glob silently produced a releases.json
+# with none of the 29 parts on every machine but the one holding the archive,
+# fresh checkouts included. The page ranges are the release's own: parts run
+# 300 pages each except part 13 (3601-3901), part 14, which starts on the
+# shared page 3901, and part 29, which ends at 8759, the end of the file.
+# Local PDFs, when present, are still used -- for first-page thumbnails.
+FOIA_PARTS = [
+    (1, 1, 300), (2, 301, 600), (3, 601, 900), (4, 901, 1200),
+    (5, 1201, 1500), (6, 1501, 1800), (7, 1801, 2100), (8, 2101, 2400),
+    (9, 2401, 2700), (10, 2701, 3000), (11, 3001, 3300), (12, 3301, 3600),
+    (13, 3601, 3901), (14, 3901, 4200), (15, 4201, 4500), (16, 4501, 4800),
+    (17, 4801, 5100), (18, 5101, 5400), (19, 5401, 5700), (20, 5701, 6000),
+    (21, 6001, 6300), (22, 6301, 6600), (23, 6601, 6900), (24, 6901, 7200),
+    (25, 7201, 7500), (26, 7501, 7800), (27, 7801, 8100), (28, 8101, 8400),
+    (29, 8401, 8759),
+]
+_local_foia = {}
+for _pdf in glob.glob(os.path.join(ROOT, "03-declassified/canufodoc/*.pdf")):
+    _m = re.search(r"CanUFODoc_(\d+)_pages_(\d+)-(\d+)\.pdf", os.path.basename(_pdf))
+    if _m:
+        _local_foia[int(_m.group(1))] = _pdf
+for _idx, _p1, _p2 in FOIA_PARTS:
+    if _idx in _local_foia:
+        _lm = re.search(r"CanUFODoc_(\d+)_pages_(\d+)-(\d+)\.pdf",
+                        os.path.basename(_local_foia[_idx]))
+        if (int(_lm.group(2)), int(_lm.group(3))) != (_p1, _p2):
+            print("build_site_data: WARNING local PDF for part %d spans %s-%s, "
+                  "table says %d-%d; the table is what publishes"
+                  % (_idx, _lm.group(2), _lm.group(3), _p1, _p2), file=sys.stderr)
+for idx, p1, p2 in FOIA_PARTS:
     ident = "CAN-UAP-D%03d" % idx
+    pdf = _local_foia.get(idx, os.path.join(
+        ROOT, "03-declassified/canufodoc/CanUFODoc_%d_pages_%d-%d.pdf" % (idx, p1, p2)))
     docs.append({
         "id": ident,
         "title": "Canada FOIA Release, Part %02d" % idx,
@@ -182,10 +212,14 @@ for pdf in sorted(glob.glob(os.path.join(ROOT, "03-declassified/canufodoc/*.pdf"
         "thumb": thumb_for(pdf, ident),
     })
 
-# CIRVIS compilation
-for pdf in glob.glob(os.path.join(ROOT, "03-declassified/cirvis/*.pdf")):
-    ident = "CAN-UAP-D101"
-    docs.append({
+# CIRVIS compilation. A single fixed entry, like the official reports below:
+# it used to be globbed off the local PDF, so it vanished from releases.json
+# on every checkout without the archive -- the same failure as the FOIA parts.
+_cirvis = sorted(glob.glob(os.path.join(ROOT, "03-declassified/cirvis/*.pdf")))
+pdf = _cirvis[0] if _cirvis else os.path.join(
+    ROOT, "03-declassified/cirvis/CIRVIS--Canada-2010-2019.pdf")
+ident = "CAN-UAP-D101"
+docs.append({
         "id": ident,
         "title": "CIRVIS Reports, Canada 2010-2019",
         "subtitle": "Vital-information sighting reports filed by Canadian pilots, mariners and the public",
@@ -235,16 +269,15 @@ official = [
     {
         "id": "CAN-UAP-D204",
         "title": "CADORS - Civil Aviation Daily Occurrence Reporting System",
-        "subtitle": "Transport Canada's daily aviation occurrence database; UAP sightings are filed here",
+        "subtitle": "Transport Canada's daily aviation occurrence database; UAP sightings are filed here. Bulk CSV data available on the Open Government Portal.",
         "source": "Transport Canada",
         "pages": None, "pageRange": [0, 0],
         "date": "current", "location": "Canada", "type": "database", "release": "05",
-        # The old link was tc.canada.ca/en/civil-aviation/
-        # canadian-aviation-safety-investigations-reporting/cadors, which now
-        # 404s. This is the search interface CADORS is actually queried through.
-        # The bulk occurrence data is a separate, downloadable dataset listed on
-        # the Open Government Portal.
-        "external": "https://wwwapps.tc.gc.ca/saf-sec-sur/2/cadors-screaq/m.aspx?lang=eng",
+        # The published link is the dataset's Open Government Portal page --
+        # the same URL endpoints.json carries for the CADORS bulk data. The
+        # older tc.canada.ca CADORS page 404s, and the wwwapps search
+        # interface this pointed at before is not what the site publishes.
+        "external": "https://open.canada.ca/data/en/dataset/a348c1d1-2392-4595-b5e2-c6a244a7e87f",
         "thumb": None,
     },
     {
