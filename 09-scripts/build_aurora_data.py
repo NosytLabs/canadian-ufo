@@ -559,7 +559,7 @@ CASES = [
             {"label": "LAC UFO database — query Newfoundland and Labrador records", "url": "https://www.collectionscanada.gc.ca/databases/ufo/001057-110.01-e.php?q4=Nfld&interval=50&sk=0"},
             {"label": "Internet Archive — CanadaUFO collection (8,000-page mirror of the declassified Canadian file)", "url": "https://archive.org/details/CanadaUFO"},
         ],
-        "media": [],
+        "media": ["doc-clarenville-lac-4708"],
     },
     {
         "slug": "kensington-pei-2014", "title": "Kensington", "prov": "PE", "region": "Atlantic",
@@ -611,7 +611,7 @@ CASES = [
             {"label": "House of Commons - Written Question 3227 (28 November 2024)", "url": "https://www.ourcommons.ca/written-questions/44-1/q-3227"},
             {"label": "Sky Canada Project report, June 2025 - the same incident in the federal record", "url": "https://www.science.gc.ca/site/science/sites/default/files/documents/sky-canada-report.pdf"},
         ],
-        "media": [],
+        "media": ["img-yukon-uap23"],
     },
     {
         "slug": "falcon-lake-wave-1967", "title": "Falcon Lake region, 1967 wave", "prov": "MB", "region": "Prairies / North",
@@ -638,7 +638,7 @@ CASES = [
             {"label": "LAC podcast - Falcon Lake investigation, part 1", "url": "https://www.canada.ca/en/library-archives/collection/engage-learn/podcasts/discover/episode-053.html"},
             {"label": "LAC podcast - part 2", "url": "https://www.canada.ca/en/library-archives/collection/engage-learn/podcasts/discover/episode-054.html"},
         ],
-        "media": [],
+        "media": ["doc-falcon-lac-37024"],
     },
     {
         "slug": "baffin-island-2018", "title": "Baffin Island", "prov": "NU", "region": "North",
@@ -740,7 +740,7 @@ CASES = [
             {"label": "LAC UFO database — query Newfoundland and Labrador records", "url": "https://www.collectionscanada.gc.ca/databases/ufo/001057-110.01-e.php?q4=Nfld&interval=50&sk=0"},
             {"label": "Internet Archive — CanadaUFO collection (8,000-page mirror of the declassified Canadian file)", "url": "https://archive.org/details/CanadaUFO"},
         ],
-        "media": [],
+        "media": ["doc-gander-bluebook"],
     },
     {
         "slug": "shirley-bay-1954", "title": "Shirley's Bay", "prov": "ON", "region": "Central",
@@ -770,7 +770,7 @@ CASES = [
             {"label": "LAC UFO database — query Ontario records", "url": "https://www.collectionscanada.gc.ca/databases/ufo/001057-110.01-e.php?q4=ON&interval=50&sk=0"},
             {"label": "Internet Archive — CanadaUFO collection (8,000-page mirror of the declassified Canadian file)", "url": "https://archive.org/details/CanadaUFO"},
         ],
-        "media": [],
+        "media": ["doc-shirley-bay-magnet"],
     },
     {
         "slug": "new-brunswick-nuclear-2002", "title": "New Brunswick protected airspace", "prov": "NB", "region": "Atlantic",
@@ -937,6 +937,21 @@ MEDIA = [
     {"id": "yt-falcon-full", "kind": "yt", "src": "https://www.youtube.com/embed/Hx968LHEXiY",
      "title": "The Falcon Lake Incident | Full Documentary", "publisher": "Mediatime Network", "date": "3 March 2024",
      "len": "long form", "pos": "Documentary treatment of the Michalak encounter and the investigations it triggered."},
+    {"id": "img-yukon-uap23", "kind": "img", "src": "assets/media/yukon-2023-dnd-object.jpg",
+     "title": "The DND image of the object (UAP 23)", "publisher": "Department of National Defence (Canada)", "date": "25 September 2024",
+     "len": "", "pos": "The Department of National Defence's targeting image of the cylindrical object, released under an Access to Information request and published by CTV News."},
+    {"id": "doc-gander-bluebook", "kind": "doc", "src": "assets/media/gander-1951-blue-book-file.pdf",
+     "title": "Project Blue Book case file - Gander, 10 February 1951", "publisher": "U.S. Air Force / NARA (Project Blue Book)", "date": "10 February 1951",
+     "len": "18 pages", "pos": "The complete case file: record card, seven crew statements signed 10 February 1951, and NEAC teletypes. Public domain - U.S. federal government records."},
+    {"id": "doc-falcon-lac-37024", "kind": "doc", "src": "https://www.collectionscanada.gc.ca/databases/ufo/001057-119.01-e.php?&isn_id_nbr=37024&page_id_nbr=8252&record_id=37024-8252-6295&interval=50",
+     "title": "RCMP investigation records - Falcon Beach, 20 May 1967", "publisher": "Library and Archives Canada (RCMP file, ISN 37024)", "date": "20 May 1967",
+     "len": "", "pos": "The RCMP investigation records of the Michalak incident in LAC's UFO database - the records the 1967 Falcon Lake wave case is built around."},
+    {"id": "doc-clarenville-lac-4708", "kind": "doc", "src": "https://www.collectionscanada.gc.ca/databases/ufo/001057-119.01-e.php?&isn_id_nbr=4708&page_id_nbr=2403&record_id=4708-2403-8615&interval=50",
+     "title": "Non-meteoric sighting file - Clarenville, 12 October 1978", "publisher": "Library and Archives Canada (Herzberg Institute file, ISN 4708)", "date": "12 October 1978",
+     "len": "", "pos": "The Clarenville entries in the Herzberg Institute of Astrophysics reports on non-meteoric sightings, in LAC's UFO database."},
+    {"id": "doc-shirley-bay-magnet", "kind": "doc", "src": "https://www.collectionscanada.gc.ca/ufo/002029-1400-e.html",
+     "title": "Shirley's Bay, Ontario - Project Magnet, 1952", "publisher": "Library and Archives Canada (Canada's UFOs collection)", "date": "1952",
+     "len": "", "pos": "LAC's file on the Shirley's Bay station: RG 24, acc. 83-84/167, box 7523, file DRBS 3800-10-1, pt. 1."},
 ]
 
 # LAC Discover podcast episodes. The `note` fields used to live only in
@@ -1031,7 +1046,7 @@ ENDPOINTS = [
              "pipeline described in the Sky Canada Project.",
      "examples": ["Yukon shootdown - 11 February 2023"]},
     {"name": "National Security and Intelligence Committee of Parliamentarians — annual reports", "org": "Parliament of Canada",
-     "url": "https://www.nsicop-cpsnr.ca/reports/index.html",
+     "url": "https://www.canada.ca/en/national-security-intelligence-committee-parliamentarians.html",
      "note": "NSICOP reviews national security and intelligence activities, including classified material that is "
              "not otherwise publicly disclosed. The committee has not published a specific UAP chapter, but its "
              "reports cover NORAD and airspace security in a classified annex. Worth monitoring as the most likely "

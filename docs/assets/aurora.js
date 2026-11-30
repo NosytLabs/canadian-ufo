@@ -395,21 +395,33 @@
         // fire a request to YouTube and CBC on page load for each card, which
         // this site has no reason to do.
         host.innerHTML = media.map(function (m) {
-          var label = m.kind === "yt" ? "YouTube &middot; click to load" : "CBC player &middot; click to load";
-          var frame = '<span class="pb" aria-hidden="true"></span><span class="pm">' + label + "</span>" +
-            '<a class="poster-link" href="' + esc(m.src) + '" target="_blank" rel="noopener" aria-label="Play: ' + esc(m.title) + '"></a>';
+          var frame, mediaCls = "card-media poster";
+          if (m.kind === "img") {
+            frame = '<img src="' + esc(m.src) + '" alt="' + esc(m.title) + '" loading="lazy">';
+            mediaCls = "card-media";
+          } else if (m.kind === "doc") {
+            frame = '<span class="pm">Document &middot; click to open</span>' +
+              '<a class="poster-link" href="' + esc(m.src) + '" target="_blank" rel="noopener" aria-label="Open: ' + esc(m.title) + '"></a>';
+            mediaCls = "card-media poster doclink";
+          } else {
+            var label = m.kind === "yt" ? "YouTube &middot; click to load" : "CBC player &middot; click to load";
+            frame = '<span class="pb" aria-hidden="true"></span><span class="pm">' + label + "</span>" +
+              '<a class="poster-link" href="' + esc(m.src) + '" target="_blank" rel="noopener" aria-label="Play: ' + esc(m.title) + '"></a>';
+          }
           var linked = (byId[m.id] || []).map(function (c) {
             return '<span class="chip chip-a">' + esc(c.title) + "</span>";
           }).join("");
           return '<article class="card" id="' + esc(m.id) + '">' +
-            '<div class="card-media poster">' + frame + "</div>" +
+            '<div class="' + mediaCls + '">' + frame + "</div>" +
             "<h3>" + esc(m.title) + "</h3>" +
             '<p class="card-sub">' + esc(m.publisher) + " &middot; " + esc(m.date) + (m.len && m.len !== "long form" ? " &middot; " + esc(m.len) : "") + "</p>" +
             "<p>" + esc(m.pos) + "</p>" +
             (linked ? '<div class="chips meta">' + linked + "</div>" : "") + "</article>";
         }).join("");
         // Swap the poster for the real player only on an explicit click.
-        $$(".card-media.poster", host).forEach(function (box) {
+        // Document cards (.doclink) keep their plain link: the click opens
+        // the file or database record in a new tab instead.
+        $$(".card-media.poster:not(.doclink)", host).forEach(function (box) {
           var a = box.querySelector("a");
           if (!a) return;
           a.addEventListener("click", function (e) {

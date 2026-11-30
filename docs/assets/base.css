@@ -509,6 +509,7 @@ aside.card h3 {
 
 .card-media { position: relative; margin: -22px -22px 18px; aspect-ratio: 16/9; background: #05080f; }
 .card-media iframe, .card-media img { width: 100%; height: 100%; border: 0; display: block; }
+.card-media img { object-fit: contain; }
 .card-media.poster .poster-link { position: absolute; inset: 0; z-index: 2; }
 .card-media.poster:has(.poster-link):hover { border-bottom-color: var(--accent-line); }
 .card-media.poster {
