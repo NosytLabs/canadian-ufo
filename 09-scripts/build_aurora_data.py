@@ -499,7 +499,6 @@ CASES = [
             "account that share a news cycle.",
         ],
         "docs": [
-            {"label": "CBC News — New Brunswick man reports unusual sighting, Fredericton (2023)", "url": "https://www.cbc.ca/news/canada/new-brunswick/fredericton-alien-sighting-2023-1.6959274"},
             {"label": "Provincial Archives of New Brunswick — Stanton Friedman fonds", "url": "https://archives.gnb.ca/"},
         ],
         "media": ["cbc-nb-fredericton"],
