@@ -12,7 +12,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 DATA = os.path.join(SITE, "data")
 BASE = "https://nosytlabs.github.io/canadian-ufo"
-TODAY = datetime.date.today().isoformat()
+TODAY = (datetime.datetime.fromtimestamp(int(os.environ["SOURCE_DATE_EPOCH"]), datetime.timezone.utc).date().isoformat()
+           if os.environ.get("SOURCE_DATE_EPOCH") else datetime.date.today().isoformat())  # reproducible builds: SOURCE_DATE_EPOCH pins dates
 
 # The sourcing-confidence scale. The labels are NOT written here: they are read
 # out of site/assets/core.js at the bottom of this file, which is the one place
@@ -122,6 +123,8 @@ HEAD = """<!DOCTYPE html>
 <meta name="twitter:description" content="{twitter_desc}">
 <meta name="twitter:image" content="{base}/assets/og.png">
 <link rel="stylesheet" href="assets/base.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304060c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%235fd4e8' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%235fd4e8'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {jsonld}
@@ -977,7 +980,7 @@ def main():
     made = [case_page(c, cases, media) for c in cases]
     print("wrote %d case pages" % len(made))
 
-    today = datetime.date.today().isoformat()
+    today = TODAY
     urls = [("", "weekly"), ("releases.html", "weekly"), ("archive.html", "weekly"), ("case.html", "weekly"),
             ("map.html", "monthly"), ("media.html", "monthly"), ("data.html", "monthly")]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
