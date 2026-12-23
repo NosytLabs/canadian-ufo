@@ -10,9 +10,14 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: drift-guard-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   drift:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - name: Fail if docs/ and site/ differ
